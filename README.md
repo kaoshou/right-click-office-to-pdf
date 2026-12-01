@@ -1,6 +1,8 @@
 # Right Click Office to PDF
 
-在檔案總管選取一份或多份 Office 文件，按右鍵選 **轉換為 PDF 檔案**。PDF 會存到原檔旁。轉檔使用本機已安裝且啟用的 Microsoft Office 桌面版。
+**Windows 11 安裝** · [從 Microsoft Store 下載 Right Click Office to PDF](https://apps.microsoft.com/detail/9NS9MRG9HH03)
+
+安裝後，在檔案總管選取一份或多份 Word、PowerPoint 或 Excel 文件，按右鍵選 **轉換為 PDF 檔案**。PDF 會存到原檔旁。轉檔需要本機已安裝且啟用的 Microsoft Office 桌面版。
 
 | 檔案 | 使用的 Office 程式 |
 | --- | --- |
