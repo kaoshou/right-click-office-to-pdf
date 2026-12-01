@@ -1,6 +1,6 @@
 ﻿[CmdletBinding()]
 param(
-    [ValidateSet('x64','arm64')][string]$Architecture = 'x64',
+    [ValidateSet('x86','x64','arm64')][string]$Architecture = 'x64',
     [Parameter(Mandatory = $true)][string]$OutputDirectory,
     [string]$Publisher = 'CN=kaoshou',
     [string]$CertificateThumbprint,
@@ -52,7 +52,7 @@ try {
     $sdkBin = Join-Path $sdk.FullName $hostArch
     $build = Join-Path $work 'build'
     $stage = Join-Path $work 'package'
-    $targetArch = if ($Architecture -eq 'arm64') { 'ARM64' } else { 'x64' }
+    $targetArch = @{ x86 = 'Win32'; x64 = 'x64'; arm64 = 'ARM64' }[$Architecture]
     Run-Native cmake @('-S', $source, '-B', $build, '-G', $generator, '-A', $targetArch, "-DCMAKE_GENERATOR_INSTANCE=$vs")
     Run-Native cmake @('--build', $build, '--config', 'Release')
     Run-Native cmake @('--install', $build, '--config', 'Release', '--prefix', $stage)

@@ -33,6 +33,11 @@ jobs:
           $dir = Join-Path $env:RUNNER_TEMP 'office-pdf-package'
           Expand-Archive -LiteralPath $archive.FullName -DestinationPath $dir
           .\tests\Test-ModernMenu.ps1 -Package (Join-Path $dir 'ModernMenu\RightClickOfficeToPDF-x64.msix')
+      - name: Build and test the 32-bit Explorer command
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'office-pdf-x86'
+          .\tools\Build-ModernMenu.ps1 -Architecture x86 -OutputDirectory $dir
+          & "$env:WINDIR\SysWOW64\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File .\tests\Test-ModernMenu.ps1 -Package (Join-Path $dir 'RightClickOfficeToPDF-x86.msix')
       - uses: actions/upload-artifact@v4
         with:
           name: windows-development-package
