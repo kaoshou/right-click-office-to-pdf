@@ -75,6 +75,10 @@ New-Item -ItemType Directory -Path $work | Out-Null
 try {
     [IO.Compression.ZipFile]::ExtractToDirectory((Resolve-Path -LiteralPath $Package).ProviderPath, $work)
     $manifest = [xml](Get-Content -LiteralPath (Join-Path $work 'AppxManifest.xml') -Encoding UTF8 -Raw)
+    $desktop = $manifest.Package.Dependencies.TargetDeviceFamily
+    if ($desktop.Name -ne 'Windows.Desktop' -or $desktop.MinVersion -ne '10.0.17763.0') {
+        throw 'The package must target Windows 10 version 1809 as its minimum desktop OS.'
+    }
     $cls = $manifest.SelectSingleNode("//*[local-name()='Class']")
     $verb = $manifest.SelectSingleNode("//*[local-name()='Verb']")
     if ($cls.Id -ne $verb.Clsid) { throw 'Manifest class and verb do not match.' }
